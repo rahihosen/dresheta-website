@@ -622,8 +622,8 @@ a.cc:hover{border-color:#9db6e0;box-shadow:var(--shadow)}
 .chero-bg{position:absolute;inset:0;z-index:-1}
 .chero-bg img{width:100%;height:100%;object-fit:cover;display:block}
 .chero-bg::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(255,255,255,0) 55%,#fff 100%),
-  linear-gradient(90deg,rgba(247,250,255,.97) 0%,rgba(247,250,255,.9) 36%,rgba(247,250,255,.62) 68%,rgba(247,250,255,.4) 100%)}
+  linear-gradient(180deg,rgba(255,255,255,0) 78%,#fff 100%),
+  linear-gradient(90deg,rgba(247,250,255,.95) 0%,rgba(247,250,255,.9) 34%,rgba(247,250,255,.62) 50%,rgba(247,250,255,.14) 68%,rgba(247,250,255,0) 100%)}
 .chero-in{position:relative;max-width:1180px}
 .chero h1{font-size:clamp(2.8rem,6vw,4.8rem);margin-bottom:16px;max-width:16ch}
 html[lang="bn"] .chero h1{font-size:clamp(2.2rem,5vw,3.6rem);max-width:none}
@@ -701,7 +701,7 @@ html[lang="bn"] .cp-pager .pg small{letter-spacing:0;text-transform:none;font-si
   .ccard:last-child .cc-img{aspect-ratio:21/9}
 }
 @media (max-width:900px){
-  .chero-bg::after{background:linear-gradient(180deg,rgba(247,250,255,.9) 0%,rgba(247,250,255,.78) 55%,#fff 100%)}
+  .chero-bg::after{background:linear-gradient(180deg,rgba(247,250,255,.88) 0%,rgba(247,250,255,.72) 60%,#fff 100%)}
   .care-grid.four{max-width:none;margin-inline:0}
 }
 @media (max-width:700px){
@@ -717,3 +717,14 @@ html[lang="bn"] .cp-pager .pg small{letter-spacing:0;text-transform:none;font-si
 
 /* space between "other conditions" and the call-to-action */
 .care-section.cp-other{padding-top:0;padding-bottom:clamp(64px,8vw,110px)}
+
+/* overview hero: strip of the five condition photos */
+.chero-bg.mosaic{display:grid;grid-template-columns:repeat(5,1fr)}
+.chero-bg.mosaic img{width:100%;height:100%;object-fit:cover;min-width:0}
+.chero-bg.mosaic::after{background:linear-gradient(180deg,rgba(255,255,255,0) 60%,#fff 100%),linear-gradient(90deg,rgba(247,250,255,.96) 0%,rgba(247,250,255,.88) 30%,rgba(247,250,255,.5) 62%,rgba(247,250,255,.22) 100%)}
+@media (max-width:900px){.chero-bg.mosaic{grid-template-columns:repeat(3,1fr)}.chero-bg.mosaic img:nth-child(n+4){display:none}.chero-bg.mosaic::after{background:linear-gradient(180deg,rgba(247,250,255,.9) 0%,rgba(247,250,255,.78) 55%,#fff 100%)}}
+/* mosaic refinement: photos sit on the right, fade in softly from the left, thin white seams */
+.chero-bg.mosaic{left:38%;gap:5px;background:#fff;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.chero-bg.mosaic::after{background:linear-gradient(180deg,rgba(255,255,255,0) 62%,#fff 100%),linear-gradient(90deg,rgba(247,250,255,.55) 0%,rgba(247,250,255,.3) 50%,rgba(247,250,255,.1) 100%)}
+@media (max-width:900px){.chero-bg.mosaic{left:0;gap:0;-webkit-mask-image:none;mask-image:none;grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.chero-bg.mosaic::after{background:linear-gradient(180deg,rgba(247,250,255,.93) 0%,rgba(247,250,255,.86) 60%,#fff 100%)}}
