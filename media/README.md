@@ -21,3 +21,15 @@ Replace each file with a real one, keeping the same file name. Nothing else need
 
 Once all files are real, remove the "representative stock media" line in the footer of index.html.
 Any real patient shown needs written consent.
+
+## Condition card backgrounds (added later)
+
+| File | Where it shows | Source |
+|---|---|---|
+| cond-acne.jpg | Acne card | pexels.com/photo/5588005 |
+| cond-scabies.jpg | Scabies card | pexels.com/photo/14387797 |
+| cond-tinea.jpg | Tinea card | pexels.com/photo/1204473 |
+| cond-psoriasis.jpg | Psoriasis card | pexels.com/photo/11716938 |
+| cond-eczema.jpg | Eczema card | pexels.com/photo/4959905 |
+
+These are mood images, not photos of the actual conditions. Replace with the doctor's own, consented images.
