@@ -33,3 +33,12 @@ Any real patient shown needs written consent.
 | cond-eczema.jpg | Eczema card | pexels.com/photo/4959905 |
 
 These are mood images, not photos of the actual conditions. Replace with the doctor's own, consented images.
+
+## Condition page hero backgrounds (cond-hero-*)
+Pexels (free licence) photos, each used as a faint full-width hero background on its condition page (`-1600` desktop, `-800` mobile). Replace with the clinic's own consented photos later, keeping the same file names.
+- acne: Pexels 6338373
+- scabies: Pexels 14387797
+- tinea: Pexels 7479970 (close skin texture)
+- psoriasis: Pexels 12754952
+- eczema: Pexels 9507051
+- overview (conditions.html): Pexels 6643070
