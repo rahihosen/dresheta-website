@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rahihosen.github.io/dresheta-website/sitemap.xml
