@@ -187,3 +187,54 @@ const yr=document.getElementById('yr'); if(yr) yr.textContent = new Date().getFu
     if('IntersectionObserver' in window) new IntersectionObserver(es => { if(!es[0].isIntersecting) v.pause(); }).observe(box);
   });
 })();
+
+/* ---------- Header: shadow once the page scrolls ---------- */
+(function(){
+  const h = document.querySelector('header.nav'); if(!h) return;
+  const f = () => h.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', f, {passive:true}); f();
+})();
+
+/* ---------- Mobile menu: Esc and outside tap close it, focus returns to the button ---------- */
+(function(){
+  const b = document.getElementById('menuBtn'), n = document.getElementById('navLinks'); if(!b || !n) return;
+  const close = (ret) => { if(!n.classList.contains('open')) return; n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); if(ret) b.focus(); };
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') close(true); });
+  document.addEventListener('click', e => { if(!n.contains(e.target) && !b.contains(e.target)) close(false); });
+  window.matchMedia('(min-width:1041px)').addEventListener('change', () => close(false));
+})();
+
+/* ---------- Analytics hooks ----------
+   Every call, WhatsApp, email, directions link and form carries data-track="…".
+   A click fires a DOM event `clinic:track` on document (listen to it to wire up any analytics tool).
+   If a Google Tag Manager-style window.dataLayer exists, the event is also pushed there.
+   Nothing is sent anywhere until you add a tag — no tracking is configured in this project. */
+function clinicTrack(type, el, extra){
+  const area = el && el.closest ? (el.closest('header,.topbar,.hero,.chero,.lp-hero,.cta,.mbar,footer,.loc,.contact-cards,main') || document.body) : document.body;
+  const pos = area.classList.contains('mbar') ? 'mobile-bar' : (area.tagName === 'HEADER' ? 'header' : area.tagName === 'FOOTER' ? 'footer' : (area.className || area.tagName).toString().split(' ')[0].toLowerCase());
+  const detail = Object.assign({type, position:pos, page:location.pathname, target:(el && (el.getAttribute('href') || el.id)) || '', appointment:!!(el && el.dataset && el.dataset.cta === 'appointment')}, extra || {});
+  document.dispatchEvent(new CustomEvent('clinic:track', {detail}));
+  if(Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({event:'clinic_' + type}, detail));
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('[data-track]');
+  if(el && el.tagName !== 'FORM') clinicTrack(el.dataset.track, el);
+});
+
+/* ---------- Enquiry form: opens WhatsApp with the entered details (static site, no server) ---------- */
+(function(){
+  document.querySelectorAll('form[data-enquiry]').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if(!form.reportValidity()) return;
+      const g = n => (form.elements[n] && form.elements[n].value || '').trim();
+      const lines = ['Appointment enquiry', 'Name: ' + g('name'), 'Phone: ' + g('phone')];
+      if(g('chamber')) lines.push('Preferred chamber: ' + g('chamber'));
+      if(g('day')) lines.push('Preferred day: ' + g('day'));
+      if(g('message')) lines.push('Message: ' + g('message'));
+      clinicTrack('form_submit', form, {form:form.id || 'enquiry'});
+      window.open('https://wa.me/8801325573737?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      const ok = form.querySelector('.form-ok'); if(ok) ok.hidden = false;
+    });
+  });
+})();
