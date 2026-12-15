@@ -146,7 +146,16 @@ const yr=document.getElementById('yr'); if(yr) yr.textContent = new Date().getFu
   b.innerHTML = '<svg class="icon"><use href="#i-chev"/></svg>';
   b.addEventListener('click', () => window.scrollTo({top:0}));
   document.body.appendChild(b);
-  const update = () => b.classList.toggle('show', window.scrollY > window.innerHeight * 1.5);
+  const mq = window.matchMedia('(max-width:820px)');
+  let last = window.scrollY, idle;
+  const update = () => {
+    const y = window.scrollY, deep = y > window.innerHeight * 1.5;
+    if(!mq.matches){ b.classList.toggle('show', deep); last = y; return; }
+    // phones: appear only while scrolling up, then tuck away so it never sits on text
+    const d = y - last; if(Math.abs(d) > 6) last = y;
+    if(deep && d < -6){ b.classList.add('show'); clearTimeout(idle); idle = setTimeout(() => b.classList.remove('show'), 2200); }
+    else if(!deep || d > 6){ b.classList.remove('show'); }
+  };
   window.addEventListener('scroll', update, {passive:true});
   update();
 })();
@@ -236,5 +245,24 @@ document.addEventListener('click', e => {
       window.open('https://wa.me/8801325573737?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
       const ok = form.querySelector('.form-ok'); if(ok) ok.hidden = false;
     });
+  });
+})();
+
+
+/* ---------- Phones: hide the bottom bar while the hero's own call button is visible ---------- */
+(function(){
+  const t = document.querySelector('.hero-cta a[href^="tel:"]');
+  if(!t || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es => document.body.classList.toggle('hero-cta-visible', es[0].isIntersecting), {threshold:.6}).observe(t);
+})();
+
+/* ---------- Phones: tap a map once before it can be moved (so it never traps page scroll) ---------- */
+(function(){
+  document.querySelectorAll('.map-embed').forEach(m => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'map-tap'; b.setAttribute('aria-label', 'Activate map');
+    b.innerHTML = '<span data-bn="ম্যাপ নাড়াতে ট্যাপ করুন">Tap to move the map</span>';
+    b.addEventListener('click', () => { m.classList.add('on'); b.remove(); });
+    m.appendChild(b);
   });
 })();

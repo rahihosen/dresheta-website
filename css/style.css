@@ -110,7 +110,7 @@ html[lang="bn"] .role{letter-spacing:.02em;font-size:.95rem;text-transform:none}
 .nameplate{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(12,36,97,.95);color:#fff;border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .nameplate b{display:block;font-family:var(--serif);font-size:1.5rem;line-height:1.1;font-weight:600}
 .nameplate small{display:block;font-size:.8rem;color:#b8c8ee;margin-top:3px}
-.nameplate .deg{font-size:.74rem;font-weight:700;letter-spacing:.06em;color:#fff;text-align:right;border-left:1px solid rgba(255,255,255,.25);padding-left:16px;line-height:1.5;white-space:nowrap}
+.nameplate .deg{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:#fff;text-align:right;border-left:1px solid rgba(255,255,255,.25);padding-left:16px;line-height:1.5;white-space:nowrap}
 
 /* Trust strip */
 .strip{margin-top:-1px;background:#fff}
@@ -197,7 +197,7 @@ html[lang="bn"] .panel h4{letter-spacing:0;text-transform:none;font-size:1rem}
 .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .loc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px;position:relative;box-shadow:var(--shadow-sm)}
 .loc.primary{background:linear-gradient(160deg,#fff 0%,var(--ice) 100%);border-color:#bcd0ee}
-.loc .tag{position:absolute;right:24px;top:24px;padding:6px 12px;border-radius:6px;background:var(--crimson);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.loc .tag{position:absolute;right:24px;top:24px;padding:6px 12px;border-radius:6px;background:var(--crimson);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 html[lang="bn"] .loc .tag{letter-spacing:0;text-transform:none;font-size:.82rem}
 .loc h3{font-size:1.7rem;margin-bottom:6px;padding-right:100px}
 .loc .sub{color:var(--blue-2);font-weight:700;font-size:.9rem;margin-bottom:22px;display:block}
@@ -323,7 +323,7 @@ footer .row .icon{color:#ff8fb8;margin-top:3px}
   .nameplate{padding:12px 14px}.nameplate b{font-size:1.25rem}.nameplate .deg{display:none}
   .hours .r{flex-direction:column;gap:2px}.hours .r b{min-width:0}
   .loc{padding:26px 22px}
-  .loc h3{padding-right:0;margin-top:30px}
+  .loc h3{padding-right:0}.loc.primary h3{margin-top:30px}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
   .mbar .btn{padding:13px 10px;font-size:.92rem}
 }
@@ -349,7 +349,7 @@ html[lang="bn"] .page-hero h1{font-size:clamp(2rem,4.2vw,3.2rem);max-width:none}
 .cond-section{padding-top:clamp(40px,5vw,64px)}
 .cond-layout{display:grid;grid-template-columns:230px 1fr;gap:clamp(28px,4vw,56px);align-items:start}
 .toc-in{position:sticky;top:104px;display:flex;flex-direction:column;gap:2px}
-.toc h4{font-family:var(--sans);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
+.toc h4{font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
 html[lang="bn"] .toc h4{letter-spacing:0;text-transform:none;font-size:.9rem}
 .toc-in>a{padding:9px 14px;border-left:2px solid var(--line);font-size:.93rem;font-weight:600;color:var(--muted);transition:all .2s}
 .toc-in>a:hover{color:var(--navy);border-color:#9db6e0}
@@ -614,7 +614,7 @@ a.cc:hover{border-color:#9db6e0;box-shadow:var(--shadow)}
 /* footer name next to the emblem */
 .foot-brand .fname{margin:-4px 0 14px}
 .foot-brand .fname b{display:block;font-family:var(--serif);font-size:1.7rem;line-height:1.1;color:#fff;font-weight:700}
-.foot-brand .fname small{display:block;margin-top:4px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#9db6e0;font-weight:700}
+.foot-brand .fname small{display:block;margin-top:4px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#9db6e0;font-weight:700}
 
 /* ===== Condition pages ===== */
 /* full-bleed photo hero that fades into the page */
@@ -637,7 +637,7 @@ html[lang="bn"] .chero h1{font-size:clamp(2.2rem,5vw,3.6rem);max-width:none}
 .cp-section{padding-top:clamp(30px,4vw,56px)}
 .cp-layout{display:grid;grid-template-columns:240px 1fr;gap:clamp(28px,4vw,56px);align-items:start}
 .cnav-in{position:sticky;top:104px;display:flex;flex-direction:column;gap:2px}
-.cnav h4{font-family:var(--sans);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
+.cnav h4{font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
 html[lang="bn"] .cnav h4{letter-spacing:0;text-transform:none;font-size:.9rem}
 .cnav-in>a{padding:10px 14px;border-left:2px solid var(--line);font-size:.95rem;font-weight:600;color:var(--muted);transition:all .2s}
 .cnav-in>a:hover{color:var(--navy);border-color:#9db6e0}
@@ -775,7 +775,7 @@ header.nav.scrolled .wrap{height:68px}
 html[lang="bn"] .blk .bh{letter-spacing:0;text-transform:none;font-size:.95rem;line-height:1.4}
 .blk.treat .bh{color:var(--blue)}
 .cp-body .blk .bh{margin-bottom:14px}
-.side-h{font-family:var(--sans);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
+.side-h{font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
 html[lang="bn"] .side-h{letter-spacing:0;text-transform:none;font-size:.9rem}
 footer h3{font-family:var(--sans);color:#fff;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;font-weight:800;line-height:1.3}
 html[lang="bn"] footer h3{letter-spacing:0;text-transform:none;font-size:1rem}
@@ -804,7 +804,7 @@ details[open]>.ans{animation:ansIn .3s ease both}
 /* chamber cards (contact + landing) */
 .loc-facts{display:grid;gap:10px;margin:18px 0}
 .loc-facts div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;padding:10px 14px;border-radius:10px;background:var(--ice-2);border:1px solid var(--line)}
-.loc-facts dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--crimson)}
+.loc-facts dt{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--crimson)}
 html[lang="bn"] .loc-facts dt{letter-spacing:0;text-transform:none;font-size:.9rem}
 .loc-facts dd{font-weight:600;color:var(--ink)}
 .loc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -871,3 +871,41 @@ body.lp .chero .jump{display:none}
 @media (max-width:900px){.lp-grid{grid-template-columns:1fr}.lp-ch{grid-template-columns:1fr}.lp-copy h1{max-width:none}}
 .lang button{min-height:38px;display:inline-flex;align-items:center;justify-content:center}
 @media (max-width:1040px){.lang button{min-height:40px;padding-inline:14px}}
+
+/* ---- mobile fixes (round 2) ---- */
+.cond-swipe{display:none}
+.to-top{width:42px;height:42px}
+@media (max-width:820px){
+  /* back-to-top: small, translucent, only after scrolling up, and never parked on text */
+  .to-top{right:10px;width:40px;height:40px;border-radius:50%;background:rgba(12,36,97,.82);backdrop-filter:blur(4px);bottom:calc(86px + env(safe-area-inset-bottom))}
+  .to-top .icon{width:20px;height:20px}
+  /* photo banner above the hero copy so the picture is actually seen */
+  .chero-bg:not(.mosaic){position:relative;inset:auto;z-index:0;height:clamp(150px,44vw,230px);margin:calc(-1 * clamp(34px,5vw,64px)) 0 22px}
+  .chero-bg:not(.mosaic)::after{background:linear-gradient(180deg,rgba(247,250,255,0) 62%,#f5f8fe 100%)}
+  .chero-bg:not(.mosaic) img{object-position:center 35%}
+  /* home conditions: swipeable row instead of five stacked tall cards */
+  .cond-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-16px;padding:4px 16px 18px;scroll-padding-inline:16px;overscroll-behavior-x:contain}
+  .cond-grid .card,.cond-grid .card:nth-child(n+4),.cond-grid .card:last-child{flex:0 0 82%;max-width:340px;grid-column:auto;scroll-snap-align:start}
+  .cond-grid .card-photo,.cond-grid .card-photo:nth-child(n+4){min-height:0;padding:26px 22px 24px}
+  .cond-swipe{display:block;text-align:center;color:var(--muted);font-size:.85rem;margin-top:-4px}
+  /* contact: facts repeat the address, buttons repeat the bottom bar */
+  .loc-facts{display:none}
+  .loc-actions .btn-primary,.loc-actions .btn-wa,.enq-actions{display:none}
+  .loc-actions .btn-ghost{flex:1 1 100%}
+  .loc-actions{margin-bottom:16px}
+  .map-embed{aspect-ratio:auto;height:300px}
+  /* bottom bar hides while the hero's own Call button is on screen */
+  .mbar{transition:transform .25s}
+  body.hero-cta-visible .mbar{transform:translateY(110%)}
+  body.hero-cta-visible .to-top{display:none}
+}
+.map-embed .map-tap{position:absolute;inset:0;z-index:2;background:transparent;border:0;cursor:pointer;display:none;align-items:flex-end;justify-content:center;padding:12px;font:700 .85rem var(--sans);color:var(--navy)}
+.map-embed .map-tap span{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:999px;padding:8px 16px;box-shadow:var(--shadow-sm)}
+@media (max-width:820px){.map-embed:not(.on) .map-tap{display:flex}.map-embed:not(.on) iframe{pointer-events:none}}
+.faq-grid .side .lead{margin-top:14px}
+.page-hero .lead,.chero .lead{margin-top:12px}
+.panel-more{margin-top:22px}
+
+@media (max-width:820px){.proc .panel-ph{aspect-ratio:16/9;object-fit:cover;width:100%}}
+
+@media (min-width:622px) and (max-width:820px){.cond-grid{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}}
