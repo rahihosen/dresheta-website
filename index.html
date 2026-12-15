@@ -103,6 +103,8 @@
     <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
   </defs>
 </svg>
 
@@ -145,15 +147,17 @@
 <main id="top">
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero hero-media">
+  <div class="hero-bg" data-video="media/hero.mp4" aria-hidden="true"></div>
+  <button type="button" class="bg-toggle" id="bgToggle" hidden aria-label="Pause background video"><svg class="icon"><use href="#i-pause"/></svg></button>
   <div class="wrap hero-grid">
     <div class="hero-text">
       <span class="role" data-bn="ডার্মাটোলজি · ডার্মাটো-সার্জারি · লেজার">Dermatology · Dermato-surgery · Laser</span>
       <h1 data-bn="স্বাস্থ্যকর ত্বক, <em>আত্মবিশ্বাসী আপনি।</em>">Healthy skin,<br><em>confident you.</em></h1>
       <p class="lead" data-bn="চট্টগ্রামে ব্রন, একজিমা, সোরিয়াসিস থেকে শুরু করে লেজার, পি.আর.পি ও এসথেটিক চিকিৎসা—ডাঃ ঈশিতা আইরিনের সুচিন্তিত বিশেষজ্ঞ সেবা।">Careful, expert care in Chittagong — from everyday skin conditions to advanced laser, PRP and aesthetic procedures, with Dr. Esheta.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="tel:+8801325573737"><svg class="icon"><use href="#i-phone"/></svg><span data-bn="সিরিয়ালের জন্য কল করুন">Call for a serial</span></a>
-        <a class="btn btn-ghost" href="#visit"><span data-bn="চেম্বারের সময় দেখুন">See chamber hours</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-white" href="tel:+8801325573737"><svg class="icon"><use href="#i-phone"/></svg><span data-bn="সিরিয়ালের জন্য কল করুন">Call for a serial</span></a>
+        <a class="btn btn-line-white" href="#visit"><span data-bn="চেম্বারের সময় দেখুন">See chamber hours</span><svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="hours">
         <div class="r"><b data-bn="মুরাদপুর (প্রধান চেম্বার)">Muradpur (main chamber)</b><i data-bn="শনি, রবি, মঙ্গল, বুধ · বিকেল ৫–রাত ৯টা">Sat, Sun, Tue, Wed · 5–9 PM</i></div>
@@ -183,8 +187,44 @@
   </div>
 </div>
 
+<!-- CARE AREAS -->
+<section class="section care-section" aria-labelledby="careTitle">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-bn="আমাদের সেবা">How we can help</span>
+      <h2 id="careTitle" data-bn="আপনার কোন সমস্যার সমাধান দরকার?">What would you like help with?</h2>
+    </div>
+    <div class="care-grid">
+      <a class="care reveal " href="#conditions">
+        <img src="media/care-skin.jpg" alt="A skin examination with a dermatoscope (representative photo)" loading="lazy">
+        <span class="care-body">
+          <b data-bn="ত্বকের রোগ">Skin conditions</b>
+          <span data-bn="ব্রন, একজিমা, সোরিয়াসিস, ছত্রাক সংক্রমণ ও আরও অনেক কিছু">Acne, eczema, psoriasis, fungal infections and more</span>
+          <i class="go"><svg class="icon"><use href="#i-arrow"/></svg></i>
+        </span>
+      </a>
+      <a class="care reveal d1" href="#procedures" data-open="t3">
+        <img src="media/care-hair.jpg" alt="Serum being applied to the scalp (representative photo)" loading="lazy">
+        <span class="care-body">
+          <b data-bn="চুল ও মাথার ত্বক">Hair &amp; scalp</b>
+          <span data-bn="চুল পড়া, চুল পাতলা হওয়া ও খুশকি, পি.আর.পি থেরাপিসহ">Hair fall, thinning and dandruff, including PRP therapy</span>
+          <i class="go"><svg class="icon"><use href="#i-arrow"/></svg></i>
+        </span>
+      </a>
+      <a class="care reveal d2" href="#procedures" data-open="t1">
+        <img src="media/care-laser.jpg" alt="A laser skin treatment session (representative photo)" loading="lazy">
+        <span class="care-body">
+          <b data-bn="লেজার ও এসথেটিক">Laser &amp; aesthetics</b>
+          <span data-bn="দাগ, মেছতা, অবাঞ্ছিত লোম ও ত্বকের পুনর্জীবন">Scars, pigmentation, unwanted hair and skin renewal</span>
+          <i class="go"><svg class="icon"><use href="#i-arrow"/></svg></i>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
-<section class="section about" id="about" style="padding-top:60px">
+<section class="section about" id="about">
   <div class="wrap about-grid">
     <div class="about-photo reveal">
       <div class="frame"><img class="p" src="img/dr-esheta-about.jpg" alt="Dr. Esheta in her chamber" width="800" height="1067" loading="lazy"></div>
@@ -295,6 +335,7 @@
       <div id="panelBox">
         <!-- Laser -->
         <div class="panel active" role="tabpanel" id="p1" aria-labelledby="t1">
+          <img class="panel-ph" src="media/proc-laser.jpg" alt="Laser handpiece treating skin (representative photo)" loading="lazy">
           <div class="kicker" data-bn="লেজার সার্জারি">Laser surgery</div>
           <h3 data-bn="নির্ভুল আলো, নিয়ন্ত্রিত চিকিৎসা">Precise light, controlled results</h3>
           <p data-bn="লেজার নির্দিষ্ট রঞ্জক, লোমকূপ বা টিস্যুকে লক্ষ্য করে কেন্দ্রীভূত আলোক-শক্তি প্রয়োগ করে—আশপাশের সুস্থ ত্বকের ক্ষতি যতটা সম্ভব কম রেখে। ত্বকের ধরন ও সমস্যা অনুযায়ী সেটিং ও সেশন সংখ্যা নির্ধারিত হয়।">Laser delivers focused light energy to a specific target — pigment, hair follicles or tissue — while sparing the surrounding skin as far as possible. Settings and the number of sessions depend on your skin type and concern.</p>
@@ -318,6 +359,7 @@
 
         <!-- Electro -->
         <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <img class="panel-ph" src="media/proc-electro.jpg" alt="A minor skin procedure in progress (representative photo)" loading="lazy">
           <div class="kicker" data-bn="ডার্মাটো-সার্জারি">Dermato-surgery</div>
           <h3 data-bn="ইলেক্ট্রোফালগারেশন ও ইলেক্ট্রোসার্জারি">Electrofulguration &amp; electrosurgery</h3>
           <p data-bn="খুব সূক্ষ্ম ইলেক্ট্রোড দিয়ে নিয়ন্ত্রিত হাই-ফ্রিকোয়েন্সি বিদ্যুৎ প্রয়োগ করে ত্বকের ছোট ও উপরিস্তরের বৃদ্ধি অপসারণ করা হয়। ইলেক্ট্রোকাটারী, ইলেক্ট্রোফালগারেশন ও ইলেক্ট্রো ডেসিকেশন—ক্ষতের ধরন অনুযায়ী উপযুক্ত পদ্ধতি বেছে নেওয়া হয়।">A fine electrode delivers controlled high-frequency current to remove or seal small, superficial skin growths. Electrocautery, electrofulguration and electrodesiccation are the techniques — chosen according to the type of lesion.</p>
@@ -340,6 +382,7 @@
 
         <!-- PRP -->
         <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <img class="panel-ph" src="media/proc-prp.jpg" alt="Platelet-rich plasma in a syringe (representative photo)" loading="lazy">
           <div class="kicker" data-bn="পুনর্জীবনমূলক চিকিৎসা">Regenerative treatment</div>
           <h3 data-bn="পি.আর.পি — চুল ও ত্বকের চিকিৎসা">PRP — for hair &amp; skin</h3>
           <p data-bn="প্লেটলেট-রিচ প্লাজমা (পি.আর.পি)-তে আপনার নিজের সামান্য রক্ত নিয়ে মেশিনে ঘুরিয়ে প্লেটলেট ও গ্রোথ ফ্যাক্টর ঘনীভূত করা হয়। এরপর তা মাথার ত্বক বা ত্বকে প্রয়োগ করা হয়, যাতে ত্বক ও চুলের কূপের মেরামত ও নবায়ন উদ্দীপিত হয়।">Platelet-rich plasma uses a small sample of your own blood. It is spun to concentrate platelets and growth factors, which are then placed in the scalp or skin to support repair and renewal.</p>
@@ -361,6 +404,7 @@
 
         <!-- Microneedling -->
         <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <img class="panel-ph" src="media/proc-micro.jpg" alt="A microneedling device in use (representative photo)" loading="lazy">
           <div class="kicker" data-bn="এসথেটিক ডার্মাটোলজি">Aesthetic dermatology</div>
           <h3 data-bn="মাইক্রোনিডলিং">Microneedling</h3>
           <p data-bn="অত্যন্ত সূক্ষ্ম সুই ত্বকে অসংখ্য ক্ষুদ্র ছিদ্র তৈরি করে, যা ত্বককে নতুন কোলাজেন তৈরিতে উদ্দীপিত করে। প্রয়োজনে পি.আর.পি বা সেরামের সঙ্গে একত্রে করা যায়।">Very fine needles create thousands of tiny controlled channels in the skin, prompting it to build fresh collagen. It can be combined with PRP or serums when needed.</p>
@@ -383,6 +427,7 @@
 
         <!-- Exosome -->
         <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+          <img class="panel-ph" src="media/proc-exosome.jpg" alt="Serum being prepared for application (representative photo)" loading="lazy">
           <div class="kicker" data-bn="নতুন প্রজন্মের চিকিৎসা">Newer-generation treatment</div>
           <h3 data-bn="এক্সোসোম থেরাপি">Exosome therapy</h3>
           <p data-bn="এক্সোসোম হলো কোষ থেকে নিঃসৃত অতি ক্ষুদ্র বার্তাবাহী কণা। এসথেটিক ডার্মাটোলজিতে এগুলো—প্রায়ই মাইক্রোনিডলিংয়ের পর—ত্বকে প্রয়োগ করা হয়, ত্বকের মেরামত ও পুনর্জীবনে সহায়তার জন্য।">Exosomes are tiny signalling particles released by cells. In aesthetic dermatology they are applied to the skin — often after microneedling — to support healing and rejuvenation.</p>
@@ -409,6 +454,40 @@
       <span class="pill" data-bn="কেমিক্যাল পিলিং">Chemical peel</span>
       <span class="pill" data-bn="মেসোথেরাপি">Mesotherapy</span>
       <span class="pill" data-bn="ত্বকের ক্ষত অপারেশন">Minor skin surgery</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="section videos" aria-labelledby="videoTitle">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-bn="ভিডিও">Watch</span>
+      <h2 id="videoTitle" data-bn="চিকিৎসা কেমন হয়, দেখে নিন">See what treatment looks like</h2>
+      <p class="lead" data-bn="কী হতে যাচ্ছে জানা থাকলে দুশ্চিন্তা কমে।">Knowing what to expect makes the first session easier.</p>
+    </div>
+    <div class="video-grid">
+      <figure class="vcard reveal ">
+        <div class="vbox">
+          <video src="media/video-laser.mp4" poster="media/video-laser.jpg" preload="none" playsinline muted loop></video>
+          <button type="button" class="vplay" aria-label="Play video: Laser treatment"><svg class="icon"><use href="#i-play"/></svg></button>
+        </div>
+        <figcaption><b data-bn="লেজার চিকিৎসা">Laser treatment</b><span data-bn="লেজার প্রয়োগের সময় চোখ সুরক্ষিত রাখা হয়">Eyes are shielded while the laser targets the skin</span></figcaption>
+      </figure>
+      <figure class="vcard reveal d1">
+        <div class="vbox">
+          <video src="media/video-facial.mp4" poster="media/video-facial.jpg" preload="none" playsinline muted loop></video>
+          <button type="button" class="vplay" aria-label="Play video: Skin procedure"><svg class="icon"><use href="#i-play"/></svg></button>
+        </div>
+        <figcaption><b data-bn="ত্বকের প্রসিডিউর">Skin procedure</b><span data-bn="হাতে ধরা যন্ত্র দিয়ে অংশ ধরে ধরে কাজ করা হয়">A handheld device works over one area at a time</span></figcaption>
+      </figure>
+      <figure class="vcard reveal d2">
+        <div class="vbox">
+          <video src="media/video-care.mp4" poster="media/video-care.jpg" preload="none" playsinline muted loop></video>
+          <button type="button" class="vplay" aria-label="Play video: Preparation and care"><svg class="icon"><use href="#i-play"/></svg></button>
+        </div>
+        <figcaption><b data-bn="প্রস্তুতি ও যত্ন">Preparation and care</b><span data-bn="আগে ত্বক পরিষ্কার এবং পরে আরাম দেওয়া হয়">The skin is cleansed before and soothed after</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -566,6 +645,7 @@
       </div>
     </div>
     <div class="legal">
+      <p data-bn="এই পাতার কিছু ছবি ও ভিডিও প্রতীকী স্টক মিডিয়া; এগুলো ডাঃ ঈশিতার রোগী বা চেম্বারের নয়।">Some photos and videos here are representative stock media. They do not show Dr. Esheta’s patients or chamber.</p>
       <span>© <span id="yr">2026</span> Dr. Esheta's Skin &amp; Laser Center</span>
       <p data-bn="এই ওয়েবসাইটের তথ্য সাধারণ সচেতনতার জন্য; এটি চিকিৎসকের সরাসরি পরামর্শের বিকল্প নয়।">Information on this site is for general awareness and does not replace a consultation with a doctor.</p>
     </div>

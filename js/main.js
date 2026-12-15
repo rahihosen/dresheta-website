@@ -104,6 +104,11 @@ try{ const s = localStorage.getItem('lang'); if(s === 'bn') window.__setLang('bn
   });
   mq.addEventListener('change', layout);
   layout();
+  // care tiles jump straight to the matching procedure
+  document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', () => {
+    const i = tabs.findIndex(t => t.id === a.dataset.open);
+    if(i >= 0) show(i);
+  }));
 })();
 
 /* ---------- Mobile menu ---------- */
@@ -144,4 +149,41 @@ const yr=document.getElementById('yr'); if(yr) yr.textContent = new Date().getFu
   const update = () => b.classList.toggle('show', window.scrollY > window.innerHeight * 1.5);
   window.addEventListener('scroll', update, {passive:true});
   update();
+})();
+
+/* ---------- Hero background video (large screens only, to save mobile data) ---------- */
+(function(){
+  const bg = document.querySelector('.hero-bg'), btn = document.getElementById('bgToggle');
+  if(!bg) return;
+  const still = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const saving = navigator.connection && navigator.connection.saveData;
+  if(still || saving || !window.matchMedia('(min-width:901px)').matches) return;
+  const v = document.createElement('video');
+  v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.src = bg.dataset.video;
+  v.addEventListener('playing', () => { v.classList.add('ready'); btn.hidden = false; });
+  bg.appendChild(v);
+  v.play().catch(() => {});
+  btn.addEventListener('click', () => {
+    const paused = v.paused;
+    paused ? v.play() : v.pause();
+    btn.querySelector('use').setAttribute('href', paused ? '#i-pause' : '#i-play');
+    btn.setAttribute('aria-label', paused ? 'Pause background video' : 'Play background video');
+  });
+})();
+
+/* ---------- Treatment videos: tap to play, one at a time ---------- */
+(function(){
+  const boxes = [...document.querySelectorAll('.vbox')];
+  boxes.forEach(box => {
+    const v = box.querySelector('video'), b = box.querySelector('.vplay');
+    const toggle = () => v.paused ? v.play().catch(() => {}) : v.pause();
+    b.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    v.addEventListener('play', () => {
+      box.classList.add('playing'); b.querySelector('use').setAttribute('href','#i-pause');
+      boxes.forEach(o => { if(o !== box) o.querySelector('video').pause(); });
+    });
+    v.addEventListener('pause', () => { box.classList.remove('playing'); b.querySelector('use').setAttribute('href','#i-play'); });
+    if('IntersectionObserver' in window) new IntersectionObserver(es => { if(!es[0].isIntersecting) v.pause(); }).observe(box);
+  });
 })();

@@ -1,0 +1,23 @@
+﻿# Placeholder media
+
+These are free stock photos and videos from Pexels (https://www.pexels.com/license/).
+They show models and other clinics, not Dr. Esheta, her patients or her chamber.
+Replace each file with a real one, keeping the same file name. Nothing else needs to change.
+
+| File | Where it shows | Suggested real shot | Source |
+|---|---|---|---|
+| hero.mp4 / hero.jpg | Top of the page (video on desktop, photo on phones) | Wide shot of her treating in the chamber, 8-15 s, landscape | pexels.com/video/9421564 |
+| care-skin.jpg | "Skin" tile | Her examining a patient's skin | pexels.com/photo/7446660 |
+| care-hair.jpg | "Hair & scalp" tile | Hair or scalp treatment | pexels.com/photo/28994388 |
+| care-laser.jpg | "Laser & aesthetics" tile | Laser session | pexels.com/photo/4586726 |
+| proc-laser.jpg | Laser procedure | Laser machine in use | pexels.com/photo/12556695 |
+| proc-electro.jpg | Electrofulguration | Electrosurgery in progress | pexels.com/photo/32260065 |
+| proc-prp.jpg | PRP | PRP preparation or injection | pexels.com/photo/6629375 |
+| proc-micro.jpg | Microneedling | Microneedling pen in use | pexels.com/photo/14438367 |
+| proc-exosome.jpg | Exosome therapy | Product being applied | pexels.com/photo/7321499 |
+| video-laser.mp4 / .jpg | "See treatments" card 1 | Her laser demonstration | pexels.com/video/9421566 |
+| video-facial.mp4 / .jpg | "See treatments" card 2 | Her procedure demonstration | pexels.com/video/19848762 |
+| video-care.mp4 / .jpg | "See treatments" card 3 | Skin preparation and aftercare | pexels.com/video/13467956 |
+
+Once all files are real, remove the "representative stock media" line in the footer of index.html.
+Any real patient shown needs written consent.
