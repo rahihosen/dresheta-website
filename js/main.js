@@ -25,8 +25,8 @@ const DAYS = [ // Saturday-first, Bangladeshi week
   {k:'Fri', en:'Friday',   bn:'শুক্রবার', loc:'P'}
 ];
 const INFO = {
-  L:{en:'Laser Center', bn:'লেজার সেন্টার', t:{en:'5 – 9 PM', bn:'বিকেল ৫ – রাত ৯টা'}, cls:'laser'},
-  P:{en:'Parkview',     bn:'পার্কভিউ',      t:{en:'6 – 10 PM',bn:'সন্ধ্যা ৬ – রাত ১০টা'}, cls:'park'}
+  L:{en:'Chamber 2', bn:'চেম্বার ২', pl:{en:'Laser Center', bn:'লেজার সেন্টার'}, t:{en:'5 – 9 PM', bn:'বিকেল ৫ – রাত ৯টা'}, cls:'laser'},
+  P:{en:'Chamber 1', bn:'চেম্বার ১', pl:{en:'Parkview', bn:'পার্কভিউ'}, t:{en:'6 – 10 PM',bn:'সন্ধ্যা ৬ – রাত ১০টা'}, cls:'park'}
 };
 function dhakaNow(){
   const parts = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
@@ -49,8 +49,8 @@ function updateToday(){
   const {day} = dhakaNow();
   const d = DAYS.find(x => x.k === day); const i = INFO[d.loc];
   document.getElementById('todayText').textContent = l === 'bn'
-    ? `আজ ${d.bn}: ${i.bn}, ${i.t.bn}`
-    : `Today, ${d.en}: ${i.en}, ${i.t.en}`;
+    ? `আজ ${d.bn}: ${i.bn} (${i.pl.bn}), ${i.t.bn}`
+    : `Today, ${d.en}: ${i.en} (${i.pl.en}), ${i.t.en}`;
 }
 buildWeek(); updateToday();
 try{ const s = localStorage.getItem('lang'); if(s === 'bn') window.__setLang('bn'); }catch(e){}
