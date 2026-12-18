@@ -909,3 +909,6 @@ body.lp .chero .jump{display:none}
 @media (max-width:820px){.proc .panel-ph{aspect-ratio:16/9;object-fit:cover;width:100%}}
 
 @media (min-width:622px) and (max-width:820px){.cond-grid{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}}
+
+.day em{white-space:nowrap}
+.lp-chcard .lp-k{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson)}
