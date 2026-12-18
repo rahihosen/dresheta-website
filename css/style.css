@@ -114,7 +114,7 @@ html[lang="bn"] .role{letter-spacing:.02em;font-size:.95rem;text-transform:none}
 
 /* Trust strip */
 .strip{margin-top:-1px;background:#fff}
-.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:#fff;position:relative;top:-52px;margin-bottom:-52px;overflow:hidden}
+.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:#fff;position:relative;top:-52px;margin-bottom:-52px;overflow:hidden}
 .strip-item{padding:26px 26px;display:flex;gap:16px;align-items:flex-start;border-right:1px solid var(--line)}
 .strip-item:last-child{border-right:0}
 .strip-item .ico{width:44px;height:44px;border-radius:10px;background:var(--ice);color:var(--blue);display:grid;place-items:center;flex:none}
@@ -206,7 +206,7 @@ html[lang="bn"] .loc .tag{letter-spacing:0;text-transform:none;font-size:.82rem}
 .loc .row b{color:var(--navy)}
 .days{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
 .days span{padding:7px 14px;border-radius:6px;background:var(--navy);color:#fff;font-weight:700;font-size:.85rem}
-.loc:not(.primary) .days span{background:var(--blue-2)}
+
 .loc .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .loc .actions .btn{padding:12px 22px;font-size:.9rem}
 
@@ -323,7 +323,7 @@ footer .row .icon{color:#ff8fb8;margin-top:3px}
   .nameplate{padding:12px 14px}.nameplate b{font-size:1.25rem}.nameplate .deg{display:none}
   .hours .r{flex-direction:column;gap:2px}.hours .r b{min-width:0}
   .loc{padding:26px 22px}
-  .loc h3{padding-right:0}.loc.primary h3{margin-top:30px}
+  .loc h3{padding-right:0}.loc h3{margin-top:30px}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
   .mbar .btn{padding:13px 10px;font-size:.92rem}
 }
